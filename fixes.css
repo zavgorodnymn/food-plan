@@ -1,0 +1,10 @@
+.meal-card{grid-template-columns:44px minmax(0,1fr) 30px;gap:13px}
+.meal-card>span:nth-child(2){display:block;min-width:0}
+.meal-time,.meal-name,.meal-kcal{display:block}
+.meal-time{line-height:1.25}
+.meal-name{line-height:1.25;margin:5px 0 6px;overflow-wrap:anywhere}
+.meal-kcal{line-height:1.35}
+.prep-card h4{margin:18px 0 6px;font-size:1rem}
+.prep-card ul{padding-left:22px;margin:6px 0}
+.prep-card li{margin:8px 0}
+@media(max-width:370px){.meal-card{padding:14px 12px;grid-template-columns:40px minmax(0,1fr) 28px}.meal-icon{width:40px;height:40px}}
