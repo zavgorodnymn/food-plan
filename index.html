@@ -14,6 +14,10 @@
   <link rel="stylesheet" href="fixes.css">
 </head>
 <body>
+  <header class="refresh-bar">
+    <span id="refresh-status" role="status" aria-live="polite"></span>
+    <button id="refresh-plan" type="button">↻ Обновить</button>
+  </header>
   <main id="app"></main>
   <nav class="bottom-nav" aria-label="Разделы">
     <button data-view="today" class="active"><span>●</span>Сегодня</button>
@@ -23,5 +27,27 @@
   <dialog id="meal-dialog"><div id="dialog-content"></div></dialog>
   <script src="week-dec15.js"></script>
   <script src="app.js"></script>
+  <script>
+    const refreshButton = document.getElementById('refresh-plan');
+    const refreshStatus = document.getElementById('refresh-status');
+    refreshButton.addEventListener('click', async () => {
+      refreshButton.disabled = true;
+      refreshStatus.textContent = 'Проверяем обновление…';
+      const request = new AbortController();
+      const timeout = setTimeout(() => request.abort(), 8000);
+      try {
+        const url = new URL('./', location.href);
+        url.searchParams.set('refresh', Date.now());
+        const response = await fetch(url, { cache: 'no-store', signal: request.signal });
+        if (!response.ok) throw new Error('Сайт недоступен');
+        location.replace(url.href);
+      } catch {
+        refreshStatus.textContent = 'Не удалось обновить. Открыта сохранённая версия.';
+        refreshButton.disabled = false;
+      } finally {
+        clearTimeout(timeout);
+      }
+    });
+  </script>
 </body>
 </html>

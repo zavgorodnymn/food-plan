@@ -8,3 +8,25 @@
 .prep-card ul{padding-left:22px;margin:6px 0}
 .prep-card li{margin:8px 0}
 @media(max-width:370px){.meal-card{padding:14px 12px;grid-template-columns:40px minmax(0,1fr) 28px}.meal-icon{width:40px;height:40px}}
+.refresh-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: max(8px, env(safe-area-inset-top)) 16px 0;
+  font-size: 13px;
+}
+.refresh-bar button {
+  border: 1px solid #bdcec8;
+  border-radius: 12px;
+  background: #fff;
+  color: #173f35;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.refresh-bar button:disabled { opacity: .6; }

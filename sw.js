@@ -1,5 +1,43 @@
-const CACHE='ration-dec15';
-const ASSETS=['./','index.html','styles.css','fixes.css','week-dec15.js','app.js','manifest.webmanifest','icon.svg'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+const CACHE = 'ration-refresh-v1';
+const ASSETS = ['./', 'index.html', 'styles.css', 'fixes.css', 'week-dec15.js', 'app.js', 'manifest.webmanifest', 'icon.svg'];
+const scope = self.registration.scope;
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(ASSETS.map(path => new Request(new URL(path, scope), { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith('ration-') && key !== CACHE) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+
+async function loadAsset(request) {
+  // The explicit online probe must fail offline so the page can show a status.
+  if (request.cache === 'no-store' && request.mode !== 'navigate') return fetch(request);
+
+  const cache = await caches.open(CACHE);
+  const cacheKey = request.mode === 'navigate' ? scope : request;
+  try {
+    const response = await fetch(request, { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Network response unavailable');
+    await cache.put(cacheKey, response.clone());
+    return response;
+  } catch {
+    return await cache.match(cacheKey) || Response.error();
+  }
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method === 'GET' && request.url.startsWith(scope)) {
+    event.respondWith(loadAsset(request));
+  }
+});
