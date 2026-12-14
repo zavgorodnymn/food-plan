@@ -109,7 +109,17 @@ week.mon[3]=batch('fish',.23,.19,{картофель:250,овощи:180,йогу
 const nutrients=portion=>Object.entries(portion).reduce((sum,[key,grams])=>sum.map((v,i)=>v+food[key][i]*grams/100),[0,0,0,0]);
 const caption=values=>values.map(Math.round);
 const macroText=values=>{const [k,p,f,c]=caption(values);return `${k} ккал · Б ${p} · Ж ${f} · У ${c}`;};
-const gramList=portion=>Object.entries(portion).map(([k,v])=>`${k} ${Math.round(v)} г`).join(', ');
+const ingredientNames = {
+  курица: 'мякоть куриных бёдер без кожи и костей',
+  грудка: 'филе грудки индейки',
+  бедро: 'филе бедра индейки',
+  карбонад: 'свиной карбонад',
+  минтай: 'филе минтая без глазури',
+  пассата: 'протёртые томаты (пассата)',
+  мука: 'рисовая мука',
+  масло: 'растительное масло'
+};
+const gramList=portion=>Object.entries(portion).map(([k,v])=>`${ingredientNames[k] ?? k} ${Math.round(v)} г`).join(', ');
 function installWeek(){
   for(const day of days){
     const entries=week[day.key];
