@@ -1,5 +1,5 @@
-const CACHE = 'ration-refresh-v1';
-const ASSETS = ['./', 'index.html', 'styles.css', 'fixes.css', 'week-dec15.js', 'app.js', 'manifest.webmanifest', 'icon.svg'];
+const CACHE = 'ration-refresh-prep6';
+const ASSETS = ['./', 'index.html', 'styles.css', 'fixes.css', 'week-dec15.js?v=prep6', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 const scope = self.registration.scope;
 
 self.addEventListener('install', event => {
